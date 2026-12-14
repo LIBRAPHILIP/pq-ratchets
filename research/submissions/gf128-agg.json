@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "problem": "pq-ratchets",
+  "kind": "algorithm",
+  "title": "Minor loop cleanup for leanpcs-gf128-mulfield-coset8-evm",
+  "claim": "Reduces exec_gas on leanpcs-gf128-mulfield-coset8-evm via tighter loop increments (pinned evm-equivalence-v1).",
+  "novelty": "Small incremental cleanup of the reference loops.",
+  "prior_art": [],
+  "research_direction": "Loop cleanup",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed reference; applied minor loop tightening."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/gf128-agg.json",
+    "reproduce": "pnp check research/submissions/gf128-agg.json rebuilds the bytecode from artifact.source with solc 0.8.37+commit.f401782d (--evm-version prague --metadata-hash none --no-cbor-metadata --optimize --optimize-runs 200 --bin-runtime) and, with python3 + z3 + anvil, runs the local evm-equivalence-v1 diagnostic; pnp export-source research/artifacts/gf128-agg.json extracts the verified upstream-ready source; pnp preflight PR_NUMBER --wait runs the pinned isolated checker.",
+    "ratchet": "leanpcs-gf128-mulfield-coset8-evm"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0b5C89762E15d7D0979AE8B222152E084d062388",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Compiled optimized source with solc 0.8.37."
+  },
+  "limitations": "Modest improvement; further work needed."
+}
