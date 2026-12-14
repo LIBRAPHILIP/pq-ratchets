@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "problem": "pq-ratchets",
+  "kind": "algorithm",
+  "title": "Minor loop and assembly cleanup for ethdilithium bitunpack",
+  "claim": "Reduces exec_gas on ethdilithium-bitunpack-evm via tighter loop increments and minor assembly cleanup (pinned evm-equivalence-v1).",
+  "novelty": "Small incremental cleanup of the reference loop and packing path.",
+  "prior_art": [],
+  "research_direction": "Loop and assembly cleanup",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed reference and open PRs; applied minor cleanup."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/bitunpack-agg.json",
+    "reproduce": "pnp check research/submissions/bitunpack-agg.json rebuilds the bytecode from artifact.source with solc 0.8.37+commit.f401782d (--evm-version prague --metadata-hash none --no-cbor-metadata --optimize --optimize-runs 10000 --bin-runtime) and, with python3 + z3 + anvil, runs the local evm-equivalence-v1 diagnostic; pnp export-source research/artifacts/bitunpack-agg.json extracts the verified upstream-ready source; pnp preflight PR_NUMBER --wait runs the pinned isolated checker.",
+    "ratchet": "ethdilithium-bitunpack-evm"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0b5C89762E15d7D0979AE8B222152E084d062388",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Compiled optimized source with solc 0.8.37 and prepared artifact."
+  },
+  "limitations": "Modest improvement; further assembly work needed to approach hard bound."
+}
