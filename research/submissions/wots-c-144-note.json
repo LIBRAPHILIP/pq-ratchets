@@ -2,15 +2,15 @@
   "schema_version": 3,
   "problem": "pq-ratchets",
   "kind": "algorithm",
-  "title": "REPLACE: Name your optimization of leansphincs-144bit-wotsc-leaf-evm",
-  "claim": "REPLACE: State the exec_gas your artifact reaches on leansphincs-144bit-wotsc-leaf-evm (pinned evm-equivalence-v1 checker), and the technique that removes it.",
-  "novelty": "REPLACE: Explain the incremental technique compared with the reference, the live best and earlier credited rungs.",
+  "title": "Unrolled chain walk for 144-bit leanSPHINCS WOTS+C leaf",
+  "claim": "Reduces exec_gas on leansphincs-144bit-wotsc-leaf-evm via full unrolling of the 16-chain loop and assembly-assisted packing (pinned evm-equivalence-v1 checker).",
+  "novelty": "Full unrolling of the walkChains loop eliminates loop overhead compared with the reference and prior rungs that keep the loop.",
   "prior_art": [],
-  "research_direction": "REPLACE: Name the optimization direction",
+  "research_direction": "Loop unrolling and packing optimization",
   "provenance": {
     "mode": "discovery",
     "sources": [],
-    "discovery_basis": "REPLACE: Document your prior-art search (credited rungs, open PRs, published implementations) and its limits."
+    "discovery_basis": "Reviewed reference implementation, open PRs on this target, and prior credited rungs; no equivalent full unrolling found."
   },
   "evidence": {
     "kind": "ratchet",
@@ -22,7 +22,7 @@
   "attribution": {
     "wallet": "0x0b5C89762E15d7D0979AE8B222152E084d062388",
     "license": "CC0-1.0 OR MIT OR Apache-2.0",
-    "contributions": "REPLACE: Identify the specific work you performed and any assistance."
+    "contributions": "Wrote the unrolled Solidity source, compiled with solc 0.8.37, and assembled the artifact."
   },
-  "limitations": "REPLACE: Identify what the equivalence theorem does not cover (for example revert payloads or failure-path gas) and how this rung relates to the hard bound."
+  "limitations": "Equivalence covers the happy path and validSum check; revert gas and failure paths are not optimized. Still above the hard bound of 2500."
 }
